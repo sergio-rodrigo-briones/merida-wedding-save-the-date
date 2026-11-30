@@ -26,21 +26,26 @@ p {
 
 .heading {
   display: grid;
-  gap: 6px;
+  justify-items: center;
+  gap: 14px;
   margin-bottom: 26px;
+
+  // A full sentence, not a two-word title: smaller than the closing heading.
+  h2 {
+    max-width: 20ch;
+    font-size: clamp(1.5rem, 6.4vw, 1.95rem);
+  }
 }
 
-.eyebrow {
-  font-size: 0.8rem;
+.message {
+  max-width: 36ch;
+  line-height: 1.55;
+  text-wrap: pretty;
+  color: var(--color-text-muted);
+}
+
+.cheer {
   font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-
-.subtitle {
-  max-width: 34ch;
-  color: var(--color-text-muted);
 }
 
 // One running thread down the page, behind the photos it "sews" together.
@@ -110,21 +115,6 @@ figure {
     height: 116%;
     margin-top: -8%;
     object-fit: cover;
-  }
-}
-
-figcaption {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  padding-top: 9px;
-  font-size: 0.85rem;
-  text-align: left;
-  color: var(--color-text-muted);
-
-  b {
-    font-weight: 600;
-    color: var(--color-text);
   }
 }
 

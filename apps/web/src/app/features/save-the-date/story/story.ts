@@ -51,7 +51,6 @@ export class Story {
     from: this.story().from.name,
     to: this.story().to.name,
   }));
-  protected readonly subtitle = computed(() => format(this.t().story.subtitle, this.places()));
   protected readonly routeLabel = computed(() => format(this.t().story.route, this.places()));
   protected readonly closing = computed(() => format(this.t().story.closing, this.places()));
 
@@ -105,7 +104,14 @@ export class Story {
     const route = this.route().nativeElement;
     gsap
       .timeline({
-        scrollTrigger: { trigger: route, start: 'top 85%', end: 'bottom 55%', scrub: 0.6 },
+        // clamp(): on tall screens the page ends before the route reaches 55%, so the
+        // end is capped at the bottom of the page and the needle still arrives in Mérida.
+        scrollTrigger: {
+          trigger: route,
+          start: 'clamp(top 85%)',
+          end: 'clamp(bottom 55%)',
+          scrub: 0.6,
+        },
       })
       .fromTo(route, { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'none' }, 0)
       .to(

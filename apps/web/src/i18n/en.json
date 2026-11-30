@@ -2,7 +2,7 @@
   "saveTheDate": {
     "headline": "Save the date",
     "announcement": "We're getting married!",
-    "note": "Formal invitation to follow"
+    "note": "More news coming soon"
   },
   "countdown": {
     "label": "Coming up in",
@@ -26,8 +26,9 @@
   },
   "story": {
     "cue": "Our story",
-    "title": "Our story",
-    "subtitle": "A thread that began in {from} and that we will tie in {to}.",
+    "title": "Our next chapter has a date. And we want to share it with you!",
+    "message": "Our story keeps writing new chapters, and this time we want you to be part of a very special one. We're planning a day full of love, joy and unforgettable moments.",
+    "cheer": "We can't wait to celebrate with you!",
     "route": "A thread running from {from} to {to}",
     "closing": "See you in {to}"
   },
