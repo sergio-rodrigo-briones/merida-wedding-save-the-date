@@ -1,0 +1,105 @@
+<dialog
+  #dialog
+  class="viewer"
+  [attr.aria-label]="t().viewer.label"
+  (cancel)="onCancel($event)"
+  (close)="onClosed()"
+>
+  <div #veil class="veil" aria-hidden="true"></div>
+
+  <div class="top">
+    <p class="count" aria-hidden="true">
+      <span class="current">{{ index() + 1 }}</span> / {{ photos().length }}
+    </p>
+    <button type="button" class="icon close" [attr.aria-label]="t().viewer.close" (click)="close()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+  </div>
+
+  <div
+    class="track"
+    role="region"
+    [attr.aria-roledescription]="t().viewer.carousel"
+    [attr.aria-label]="t().viewer.label"
+    (pointerdown)="onPointerDown($event)"
+    (pointermove)="onPointerMove($event)"
+    (pointerup)="onPointerUp($event)"
+    (pointercancel)="onPointerUp($event)"
+  >
+    @for (photo of photos(); track photo.file; let i = $index) {
+      <div
+        #slide
+        class="slide"
+        role="group"
+        [attr.aria-roledescription]="t().viewer.slide"
+        [attr.aria-label]="position(i)"
+        [attr.aria-hidden]="i === index() ? null : 'true'"
+        [attr.inert]="i === index() ? null : ''"
+      >
+        <figure class="print" [style.--ratio]="ratio(photo)">
+          @for (corner of corners; track corner) {
+            <app-embroidery [class]="'cross ' + corner" [chart]="cornerStitch(i)" />
+          }
+          @if (loaded()) {
+            <picture>
+              <source type="image/avif" [attr.srcset]="srcset(photo, 'avif')" sizes="100vw" />
+              <source type="image/webp" [attr.srcset]="srcset(photo, 'webp')" sizes="100vw" />
+              <img
+                [src]="photoUrl(photo, 1200, 'webp')"
+                [attr.width]="photo.width"
+                [attr.height]="photo.height"
+                [alt]="photo.alt[lang()]"
+                [attr.fetchpriority]="i === index() ? 'high' : 'low'"
+                decoding="async"
+                draggable="false"
+              />
+            </picture>
+          }
+        </figure>
+      </div>
+    }
+  </div>
+
+  @if (loops()) {
+    <div class="controls">
+      <button
+        type="button"
+        class="icon previous"
+        [attr.aria-label]="t().viewer.previous"
+        (click)="previous()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+
+      <ol class="stitches">
+        @for (photo of photos(); track photo.file; let i = $index) {
+          <li>
+            <button
+              type="button"
+              [class.active]="i === index()"
+              [style.--thread]="threadOf(i)"
+              [attr.aria-label]="goToLabel(i)"
+              [attr.aria-current]="i === index() ? 'true' : null"
+              (click)="goTo(i)"
+            >
+              <svg viewBox="0 0 10 10" aria-hidden="true">
+                <path d="M2 8L8 2" />
+                <path d="M2 2l6 6" />
+              </svg>
+            </button>
+          </li>
+        }
+      </ol>
+
+      <button type="button" class="icon next" [attr.aria-label]="t().viewer.next" (click)="next()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
+  }
+
+  <p class="visually-hidden" aria-live="polite">
+    @if (isOpen()) {
+      {{ position(index()) }}
+    }
+  </p>
+</dialog>

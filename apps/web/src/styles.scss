@@ -10,6 +10,19 @@ body {
   font-family: var(--font-body);
 }
 
+// The page keeps the scrollbar's space, so locking scroll never shifts the layout.
+html {
+  scrollbar-gutter: stable;
+  transition: background-color 0.4s;
+}
+
+// A modal dialog (the photo viewer) is open: the page behind it must not scroll,
+// and the empty scrollbar gutter, which nothing can paint over, takes the viewer's colour.
+html:has(dialog[open]) {
+  overflow: hidden;
+  background-color: var(--color-viewer);
+}
+
 h1,
 h2,
 h3 {

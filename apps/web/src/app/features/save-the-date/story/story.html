@@ -7,12 +7,12 @@
 
   <ol class="photos">
     @for (photo of story().photos; track photo.file; let i = $index) {
-      <li class="photo" [class.wide]="isWide(photo)">
+      <li #photoFrame class="photo" [class.wide]="isWide(photo)">
         @for (corner of corners; track corner) {
-          <app-embroidery [class]="'cross ' + corner" [chart]="cornerChart(i)" />
+          <app-embroidery [class]="'cross ' + corner" [chart]="cornerStitch(i)" />
         }
         <figure>
-          <div class="frame">
+          <button type="button" class="frame" aria-haspopup="dialog" (click)="openViewer(i)">
             <picture>
               <source
                 type="image/avif"
@@ -33,11 +33,14 @@
                 decoding="async"
               />
             </picture>
-          </div>
+            <span class="visually-hidden">{{ t().viewer.open }}</span>
+          </button>
         </figure>
       </li>
     }
   </ol>
+
+  <app-photo-viewer #viewer [photos]="story().photos" />
 
   <figure class="route">
     <svg viewBox="0 0 400 230" role="img" [attr.aria-label]="routeLabel()">

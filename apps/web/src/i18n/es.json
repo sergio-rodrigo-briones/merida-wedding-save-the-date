@@ -32,6 +32,17 @@
     "route": "Un hilo que va de {from} a {to}",
     "closing": "Nos vemos en {to}"
   },
+  "viewer": {
+    "label": "Fotos de nuestra historia",
+    "open": "Ver en grande",
+    "close": "Cerrar",
+    "previous": "Foto anterior",
+    "next": "Foto siguiente",
+    "goTo": "Ir a la foto {n}",
+    "position": "Foto {n} de {total}",
+    "carousel": "carrusel",
+    "slide": "foto"
+  },
   "language": {
     "label": "Idioma",
     "switchTo": "English"
