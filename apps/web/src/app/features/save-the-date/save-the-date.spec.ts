@@ -24,8 +24,8 @@ describe('SaveTheDate', () => {
     const { element, stage } = await render();
 
     expect(stage()).toBe('closed');
-    expect(element.querySelector('.envelope')?.getAttribute('aria-label')).toBe(
-      'Abrir el sobre de Itzel & Jordi',
+    expect(element.querySelector('.envelope .visually-hidden')?.textContent?.trim()).toBe(
+      'Abrir el sobre de',
     );
     expect(element.querySelector('app-invitation-card')).toBeNull();
   });

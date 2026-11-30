@@ -12,7 +12,7 @@
     "seconds": "segundos"
   },
   "envelope": {
-    "open": "Abrir el sobre de {names}",
+    "open": "Abrir el sobre de",
     "hint": "Toca el sobre para abrirlo"
   },
   "calendar": {

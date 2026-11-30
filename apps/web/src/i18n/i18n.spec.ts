@@ -36,9 +36,7 @@ describe('format', () => {
   });
 
   it.each(LANGS)('%s fills the placeholders its texts use', (lang) => {
-    const { envelope, calendar } = MESSAGES[lang];
-    for (const text of [envelope.open, calendar.eventTitle]) {
-      expect(format(text, { names: 'Itzel & Jordi' })).toContain('Itzel & Jordi');
-    }
+    const { calendar } = MESSAGES[lang];
+    expect(format(calendar.eventTitle, { names: 'Itzel & Jordi' })).toContain('Itzel & Jordi');
   });
 });
