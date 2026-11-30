@@ -32,6 +32,17 @@
     "route": "A thread running from {from} to {to}",
     "closing": "See you in {to}"
   },
+  "viewer": {
+    "label": "Photos from our story",
+    "open": "View larger",
+    "close": "Close",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "goTo": "Go to photo {n}",
+    "position": "Photo {n} of {total}",
+    "carousel": "carousel",
+    "slide": "photo"
+  },
   "language": {
     "label": "Language",
     "switchTo": "Español"

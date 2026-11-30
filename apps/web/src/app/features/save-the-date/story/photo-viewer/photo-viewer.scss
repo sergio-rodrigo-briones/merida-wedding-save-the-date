@@ -1,0 +1,258 @@
+:host {
+  display: contents;
+}
+
+// Full screen, above everything (top layer). Its own veil instead of ::backdrop,
+// so GSAP can fade it and the pull-down gesture can thin it out.
+.viewer {
+  --gap: 24px;
+  --mat: 6px; // the strip of cotton around the photo
+
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  color: var(--color-on-viewer);
+  background: transparent;
+
+  &[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  &::backdrop {
+    background: transparent;
+  }
+
+  // The accent ring would be lost on the dark veil: cotton instead.
+  :focus-visible {
+    outline-color: var(--color-on-viewer);
+  }
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  opacity: 0.96;
+  background: var(--color-viewer);
+  backdrop-filter: blur(6px);
+}
+
+.top,
+.controls {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  // Taps between the buttons reach the dialog, which closes it.
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+.top {
+  justify-content: space-between;
+  padding: max(10px, env(safe-area-inset-top)) 14px 4px 20px;
+}
+
+.count {
+  margin: 0;
+  font-family: var(--font-display);
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+  pointer-events: none;
+
+  .current {
+    font-size: 1.4rem;
+  }
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--color-on-viewer) 30%, transparent);
+  border-radius: 50%;
+  color: inherit;
+  background: color-mix(in srgb, var(--color-on-viewer) 8%, transparent);
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background: color-mix(in srgb, var(--color-on-viewer) 18%, transparent);
+  }
+
+  svg {
+    width: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+// Slides sit on top of each other; photo-viewer.ts moves them sideways.
+.track {
+  position: relative;
+  z-index: 1;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+
+// As big as the slide allows at the photo's own proportions.
+.print {
+  position: relative;
+  box-sizing: content-box;
+  aspect-ratio: var(--ratio);
+  width: min(100cqw - 32px - 2 * var(--mat), (100cqh - 16px - 2 * var(--mat)) * var(--ratio));
+  margin: 0;
+  padding: var(--mat);
+  background: var(--color-fabric);
+  box-shadow: 0 30px 60px -24px rgb(0 0 0 / 70%);
+
+  picture,
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  img {
+    object-fit: cover;
+    background: var(--color-envelope-fold);
+    -webkit-user-drag: none;
+  }
+}
+
+// The same cross that pins this photo on the page.
+.cross {
+  position: absolute;
+  z-index: 1;
+  width: 16px;
+
+  &.tl {
+    top: -6px;
+    left: -6px;
+  }
+
+  &.tr {
+    top: -6px;
+    right: -6px;
+  }
+
+  &.bl {
+    bottom: -6px;
+    left: -6px;
+  }
+
+  &.br {
+    right: -6px;
+    bottom: -6px;
+  }
+}
+
+.controls {
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 16px max(14px, env(safe-area-inset-bottom));
+}
+
+// One small cross per photo; the current one is sewn in its photo's thread.
+.stitches {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: none;
+    opacity: 0.45;
+    cursor: pointer;
+    transition:
+      opacity 0.2s,
+      scale 0.2s;
+
+    &:hover {
+      opacity: 0.8;
+    }
+
+    &.active {
+      opacity: 1;
+      scale: 1.5;
+      color: var(--thread);
+    }
+  }
+
+  svg {
+    width: 11px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+}
+
+// With a mouse and room to spare, the arrows move to the sides of the photo.
+@media (min-width: 900px) and (hover: hover) {
+  .controls {
+    position: static;
+  }
+
+  .previous,
+  .next {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    translate: 0 -50%;
+  }
+
+  .previous {
+    left: 24px;
+  }
+
+  .next {
+    right: 24px;
+  }
+
+  .slide {
+    padding-inline: 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon,
+  .stitches button {
+    transition: none;
+  }
+}

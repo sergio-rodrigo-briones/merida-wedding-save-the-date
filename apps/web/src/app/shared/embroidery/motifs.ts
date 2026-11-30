@@ -40,6 +40,17 @@ export const FLOWER: Chart = [
 /** A small sewn flower that closes the envelope instead of a wax seal. */
 export const SEAL: Chart = ['.B.B.', 'BBMBB', '.BMB.', 'BBMBB', '.B.B.'];
 
+/** One thread per photo for the cross sewn at each corner of its frame. */
+const CORNER_THREADS: readonly ThreadKey[] = ['B', 'C', 'H', 'F', 'M'];
+
+/**
+ * The single cross that pins photo number `index` at its corners. The page and
+ * the photo viewer use the same one, so a photo keeps its colour when enlarged.
+ */
+export function cornerStitch(index: number): Chart {
+  return [CORNER_THREADS[index % CORNER_THREADS.length]];
+}
+
 /**
  * A band of diamonds between two dotted leaf borders, like the edge of a hipil
  * neckline or hem. Diamonds repeat every 6 columns; `height` is the diamond row

@@ -7,6 +7,7 @@ import {
   inject,
   input,
   viewChild,
+  viewChildren,
 } from '@angular/core';
 import { gsap } from 'gsap';
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
@@ -15,12 +16,9 @@ import { photoUrl, srcset } from '../../../../content/photos';
 import type { Photo, Story as StoryContent } from '../../../../content/wedding.model';
 import { format } from '../../../../i18n/i18n';
 import { Language } from '../../../../i18n/language';
-import type { Chart } from '../../../shared/embroidery/embroidery.model';
 import { EmbroideryView } from '../../../shared/embroidery/embroidery-view';
-import { diamondBand } from '../../../shared/embroidery/motifs';
-
-/** One thread per photo for the cross sewn at each corner. */
-const CORNER_THREADS = ['B', 'C', 'H', 'F', 'M'];
+import { cornerStitch, diamondBand } from '../../../shared/embroidery/motifs';
+import { PhotoViewer } from './photo-viewer/photo-viewer';
 
 function prefersReducedMotion(): boolean {
   return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -36,7 +34,7 @@ function prefersReducedMotion(): boolean {
  */
 @Component({
   selector: 'app-story',
-  imports: [EmbroideryView],
+  imports: [EmbroideryView, PhotoViewer],
   templateUrl: './story.html',
   styleUrl: './story.scss',
 })
@@ -56,6 +54,7 @@ export class Story {
 
   protected readonly hem = diamondBand(42);
   protected readonly corners = ['tl', 'tr', 'bl', 'br'] as const;
+  protected readonly cornerStitch = cornerStitch;
   protected readonly srcset = srcset;
   protected readonly photoUrl = photoUrl;
 
@@ -63,6 +62,8 @@ export class Story {
   private readonly route = viewChild.required<ElementRef<SVGPathElement>>('route');
   private readonly needle = viewChild.required<ElementRef<SVGCircleElement>>('needle');
   private readonly hemStitches = viewChild.required('hemStitches', { read: EmbroideryView });
+  private readonly viewer = viewChild.required(PhotoViewer);
+  private readonly photoFrames = viewChildren<ElementRef<HTMLElement>>('photoFrame');
 
   constructor() {
     const destroyRef = inject(DestroyRef);
@@ -75,8 +76,12 @@ export class Story {
     });
   }
 
-  protected cornerChart(index: number): Chart {
-    return [CORNER_THREADS[index % CORNER_THREADS.length]];
+  /** Enlarges photo `index`; the viewer grows it out of (and returns it to) these frames. */
+  protected openViewer(index: number): void {
+    this.viewer().open(
+      index,
+      this.photoFrames().map((frame) => frame.nativeElement),
+    );
   }
 
   protected isWide(photo: Photo): boolean {

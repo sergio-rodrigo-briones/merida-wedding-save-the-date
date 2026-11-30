@@ -54,6 +54,11 @@
   --color-on-accent: var(--algodon);
   --color-focus-ring: var(--bugambilia-oscuro);
 
+  // Photo viewer: photos read best on a dark ground, so it is a deeper ink.
+  // Cotton on it is ~13:1, enough for text, icons and the focus ring.
+  --color-viewer: #1a2820;
+  --color-on-viewer: var(--algodon);
+
   --color-thread-1: var(--hoja);
   --color-thread-2: var(--bugambilia);
   --color-thread-3: var(--maiz);

@@ -79,6 +79,9 @@ p {
   justify-self: center;
   width: min(88%, 380px);
   rotate: -1.5deg;
+  transition:
+    rotate 0.4s ease,
+    translate 0.4s ease;
 
   &:nth-child(even) {
     rotate: 1.3deg;
@@ -86,6 +89,16 @@ p {
 
   &.wide {
     width: min(96%, 480px);
+  }
+
+  // Pointing at a photo straightens it and lifts it off the page: it can be picked up.
+  &:has(.frame:hover) {
+    rotate: 0deg;
+    translate: 0 -4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 }
 
@@ -100,7 +113,14 @@ figure {
 }
 
 // The image is taller than its frame so the parallax never shows an edge.
+// A button: the whole photo opens the viewer.
 .frame {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  cursor: zoom-in;
   overflow: hidden;
   aspect-ratio: 4 / 5;
   background: var(--color-envelope-fold);
