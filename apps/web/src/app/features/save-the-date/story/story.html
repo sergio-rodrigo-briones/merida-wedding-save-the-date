@@ -1,8 +1,8 @@
 <section class="story" id="story" aria-labelledby="story-title">
   <header class="heading">
-    <p class="eyebrow">{{ story().from.name }}</p>
     <h2 id="story-title">{{ t().story.title }}</h2>
-    <p class="subtitle">{{ subtitle() }}</p>
+    <p class="message">{{ t().story.message }}</p>
+    <p class="cheer">{{ t().story.cheer }}</p>
   </header>
 
   <ol class="photos">
@@ -34,10 +34,6 @@
               />
             </picture>
           </div>
-          <figcaption>
-            <b>{{ photo.title[lang()] }}</b>
-            <span>{{ photo.place[lang()] }}</span>
-          </figcaption>
         </figure>
       </li>
     }
