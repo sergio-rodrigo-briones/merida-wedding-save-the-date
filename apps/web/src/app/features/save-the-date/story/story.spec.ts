@@ -1,7 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { WEDDING } from '../../../../content/wedding.example';
-import { Story } from './story';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { refreshOnLayoutChange, Story } from './story';
 
 async function render() {
   vi.stubGlobal('matchMedia', () => ({ matches: true })); // reduced motion: no scroll effects
@@ -42,5 +43,43 @@ describe('Story', () => {
       'Un hilo que va de Barcelona a Mérida',
     );
     expect(element.querySelector('#closing-title')?.textContent).toBe('Nos vemos en Mérida');
+  });
+});
+
+describe('refreshOnLayoutChange', () => {
+  function transitionEnd(target: Element, propertyName: string) {
+    const event = new Event('transitionend', { bubbles: true });
+    Object.defineProperty(event, 'propertyName', { value: propertyName });
+    target.dispatchEvent(event);
+  }
+
+  it('re-measures the scroll effects once a container of the story stops moving', () => {
+    vi.useFakeTimers();
+    const refresh = vi.spyOn(ScrollTrigger, 'refresh').mockImplementation(() => undefined);
+    const card = document.createElement('div');
+    const story = card.appendChild(document.createElement('section'));
+    const elsewhere = document.createElement('div');
+    document.body.append(card, elsewhere);
+    const stop = refreshOnLayoutChange(story);
+
+    transitionEnd(card, 'opacity'); // fades do not move anything
+    transitionEnd(elsewhere, 'transform'); // not around the story
+    vi.runAllTimers();
+    expect(refresh).not.toHaveBeenCalled();
+
+    transitionEnd(card, 'transform');
+    transitionEnd(card, 'transform'); // several at once: measured once
+    vi.runAllTimers();
+    expect(refresh).toHaveBeenCalledTimes(1);
+
+    stop();
+    transitionEnd(card, 'transform');
+    vi.runAllTimers();
+    expect(refresh).toHaveBeenCalledTimes(1);
+
+    card.remove();
+    elsewhere.remove();
+    refresh.mockRestore();
+    vi.useRealTimers();
   });
 });
