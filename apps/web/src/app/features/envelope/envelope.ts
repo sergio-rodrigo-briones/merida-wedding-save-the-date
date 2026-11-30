@@ -17,7 +17,10 @@ import { diamondBand, SEAL } from '../../shared/embroidery/motifs';
 export class Envelope {
   readonly names = input.required<string>();
   readonly place = input.required<string>();
-  /** Accessible name of the button, e.g. "Abrir el sobre de Itzel & Jordi". */
+  /**
+   * What the button does, read before the visible names and place, e.g. "Abrir el sobre de"
+   * → "Abrir el sobre de Itzel & Jordi, Mérida, Yucatán". Hidden on screen.
+   */
   readonly label = input.required<string>();
   readonly opened = output<void>();
 

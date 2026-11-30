@@ -12,7 +12,7 @@
     "seconds": "seconds"
   },
   "envelope": {
-    "open": "Open the envelope from {names}",
+    "open": "Open the envelope from",
     "hint": "Tap the envelope to open it"
   },
   "calendar": {

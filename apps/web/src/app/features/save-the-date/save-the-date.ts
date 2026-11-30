@@ -43,9 +43,7 @@ export class SaveTheDate {
   protected readonly wedding = WEDDING;
   protected readonly names = WEDDING.couple.map((person) => person.firstName).join(' & ');
   protected readonly city = computed(() => WEDDING.city[this.language.current()]);
-  protected readonly envelopeLabel = computed(() =>
-    format(this.t().envelope.open, { names: this.names }),
-  );
+  protected readonly envelopeLabel = computed(() => this.t().envelope.open);
 
   readonly stage = signal<Stage>('closed');
   /** The envelope stays in the DOM until it has faded out... */

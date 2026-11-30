@@ -128,6 +128,8 @@
   position: relative;
   box-sizing: content-box;
   aspect-ratio: var(--ratio);
+  // Fallback for browsers without container units (iOS 15): the screen minus the controls.
+  width: min(100vw - 48px, (100dvh - 190px) * var(--ratio));
   width: min(100cqw - 32px - 2 * var(--mat), (100cqh - 16px - 2 * var(--mat)) * var(--ratio));
   margin: 0;
   padding: var(--mat);

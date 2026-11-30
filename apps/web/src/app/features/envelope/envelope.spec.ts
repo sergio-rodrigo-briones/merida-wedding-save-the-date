@@ -5,17 +5,23 @@ async function render() {
   const fixture = TestBed.createComponent(Envelope);
   fixture.componentRef.setInput('names', 'Itzel & Jordi');
   fixture.componentRef.setInput('place', 'Mérida, Yucatán');
-  fixture.componentRef.setInput('label', 'Abrir el sobre de Itzel & Jordi');
+  fixture.componentRef.setInput('label', 'Abrir el sobre de');
   await fixture.whenStable();
   return { fixture, element: fixture.nativeElement as HTMLElement };
 }
 
 describe('Envelope', () => {
-  it('is one button, named for screen readers', async () => {
+  it('is one button, named by what it does and the text it shows', async () => {
     const { element } = await render();
     const buttons = element.querySelectorAll('button');
     expect(buttons).toHaveLength(1);
-    expect(buttons[0].getAttribute('aria-label')).toBe('Abrir el sobre de Itzel & Jordi');
+    // No aria-label: it would hide the visible text from voice control users.
+    expect(buttons[0].hasAttribute('aria-label')).toBe(false);
+    expect(buttons[0].querySelector('.visually-hidden')?.textContent?.trim()).toBe(
+      'Abrir el sobre de',
+    );
+    expect(buttons[0].textContent).toContain('Itzel & Jordi');
+    expect(buttons[0].textContent).toContain('Mérida, Yucatán');
   });
 
   it('reports the tap and leaves the animation to the page', async () => {
