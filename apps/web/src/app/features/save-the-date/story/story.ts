@@ -20,6 +20,34 @@ import { EmbroideryView } from '../../../shared/embroidery/embroidery-view';
 import { cornerStitch, diamondBand } from '../../../shared/embroidery/motifs';
 import { PhotoViewer } from './photo-viewer/photo-viewer';
 
+/**
+ * ScrollTrigger measures where each effect starts and ends when it is created,
+ * and again only when the window is resized. The story is created while the card
+ * still rises into place (18px lower), so every measurement was 18px off and on
+ * tall screens the needle stopped short of Mérida. Re-measure once things settle:
+ * when an element around the story finishes moving, or the page changes height
+ * (fonts, images).
+ */
+export function refreshOnLayoutChange(host: HTMLElement): () => void {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const refresh = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => ScrollTrigger.refresh(), 150);
+  };
+  const onTransitionEnd = (event: TransitionEvent) => {
+    if (event.propertyName === 'transform' && (event.target as Node).contains(host)) refresh();
+  };
+
+  document.addEventListener('transitionend', onTransitionEnd);
+  const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(refresh) : null;
+  observer?.observe(document.body);
+  return () => {
+    clearTimeout(timer);
+    document.removeEventListener('transitionend', onTransitionEnd);
+    observer?.disconnect();
+  };
+}
+
 function prefersReducedMotion(): boolean {
   return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
@@ -72,7 +100,11 @@ export class Story {
       gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
       // A context collects every tween and trigger created here, so one revert() undoes them all.
       const context = gsap.context(() => this.animateOnScroll(), this.host);
-      destroyRef.onDestroy(() => context.revert());
+      const stopWatching = refreshOnLayoutChange(this.host);
+      destroyRef.onDestroy(() => {
+        stopWatching();
+        context.revert();
+      });
     });
   }
 
